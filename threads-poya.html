@@ -42,6 +42,7 @@
 
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
 
+    <!-- 大主題切換列 -->
     <section class="space-y-4">
       <div class="flex flex-wrap gap-2">
         <a href="threads.html" class="px-4 py-1.5 rounded-full text-xs sm:text-sm bg-white border border-stone-200 text-stone-700 hover:border-caramel transition">全部總覽</a>
@@ -53,713 +54,660 @@
       <div>
         <p class="text-xs uppercase tracking-widest text-caramel font-semibold">TOPIC・POYA PICKS</p>
         <h1 class="text-2xl sm:text-3xl font-bold mt-1">寶雅好物避雷整理：脆友熱議開架與日用實話</h1>
-        <p class="text-sm text-stone-600 mt-1.5">新增寶雅相關串文整理時，直接修改 <code>threads-poya.html</code> 即可。</p>
+        <p class="text-sm text-stone-600 mt-1.5">點選下方分類標籤可快速過濾品項；所有內容皆明確標示實測狀態與滅火提醒。</p>
       </div>
     </section>
 
-    <section class="space-y-4">
-      <h2 class="text-lg font-bold border-b border-stone-200 pb-2">寶雅熱門討論清單</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-       <!-- 卡片 1：AZELAIN 精華 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・臉部保養</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">AZELAIN 杜鵑花酸進階精華（Advanced Serum）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">近 9 千讚熱議的平價淡印精華，許多脆友點名針對紅色與黑色素沉澱痘印有感。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 網友實測針對剛消腫的深色痘印淡化速度快，開架通路就能直接補貨。</p>
+    <!-- 討論清單標題 ＋ 右側子分類標籤篩選列 -->
+    <section class="space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-stone-200 pb-3.5">
+        <div class="flex items-baseline gap-2.5 shrink-0">
+          <h2 class="text-lg font-bold">寶雅熱門討論清單</h2>
+          <span id="item-count" class="text-xs text-stone-500">顯示 28 筆</span>
         </div>
 
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 酸類成分初期上臉可能出現短暫微刺或癢感，後續保濕沒做好容易局部脫皮。</p>
+        <!-- 標籤篩選按鈕群 -->
+        <div id="filter-bar" class="flex flex-wrap gap-1.5">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-ink text-paper transition">
+            全部
+          </button>
+          <button type="button" data-filter="skincare" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-200 text-stone-700 hover:border-caramel transition">
+            臉部保養・抗痘
+          </button>
+          <button type="button" data-filter="hair" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-200 text-stone-700 hover:border-caramel transition">
+            洗髮・頭皮養護
+          </button>
+          <button type="button" data-filter="makeup" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-200 text-stone-700 hover:border-caramel transition">
+            開架彩妝・工具
+          </button>
+          <button type="button" data-filter="body" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-200 text-stone-700 hover:border-caramel transition">
+            身體・口腔護理
+          </button>
+          <button type="button" data-filter="living" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-200 text-stone-700 hover:border-caramel transition">
+            清潔・衣物零食
+          </button>
         </div>
+      </div>
 
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">皮膚屏障正在受損泛紅、剛做完醫美雷射，或未曾建立酸類耐受度的極度敏感肌。</p>
-        </div>
-      </article>
+      <!-- 卡片網格 -->
+      <div id="card-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-      <!-- 卡片 2：emplir 洗髮精（正反評價對決） -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・洗髮護髮</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">日本 emplir 玻尿酸水潤洗髮精</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">標榜無矽靈卻能洗出滑順感的話題日系洗髮精，但留言區對「受損髮質」評價兩極。</p>
+        <!-- 卡片 1：AZELAIN 精華 -->
+        <article data-category="skincare" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">臉部保養・抗痘</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">AZELAIN 杜鵑花酸進階精華（Advanced Serum）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">近 9 千讚熱議的平價淡印精華，許多脆友點名針對紅色與黑色素沉澱痘印有感。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 網友實測針對剛消腫的深色痘印淡化速度快，開架通路就能直接補貨。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 酸類成分初期上臉可能出現短暫微刺或癢感，後續保濕沒做好容易局部脫皮。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">皮膚屏障正在受損泛紅、剛做完醫美雷射，或未曾建立酸類耐受度的極度敏感肌。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 一般原生髮網友大讚洗完不貼頭皮、吹乾後不用護髮素就很柔順，會想直接囤貨。</p>
-        </div>
+        <!-- 卡片 2：emplir 洗髮精 -->
+        <article data-category="hair" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">洗髮・頭皮養護</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">日本 emplir 玻尿酸水潤洗髮精</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">標榜無矽靈卻能洗出滑順感的話題日系洗髮精，但留言區對「受損髮質」評價兩極。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 一般原生髮網友大讚洗完不貼頭皮、吹乾後不用護髮素就很柔順，會想直接囤貨。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 價格在開架洗髮精中偏高；底下有網友直言「對漂染髮完全沒幫助，洗完看起來更毛躁」。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">多次漂髮、嚴重燙染受損的乾燥髮質，以及預算考量優先的平價洗髮精愛好者。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 價格在開架洗髮精中偏高；底下有網友直言「對漂染髮完全沒幫助，洗完看起來更毛躁」。</p>
-        </div>
+        <!-- 卡片 3：法國 Alepia 天然體香礦石 -->
+        <article data-category="body" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">身體・口腔護理</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">法國 Alepia 天然體香礦石（明礬石）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">突破 3.1 萬讚的長青止汗神物，被脆友戲稱「用了兩三年不見變短、一石傳三代」。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 成分單純無香精、不會把淺色衣服腋下染黃，除汗味效果穩定且極度耐用。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 乾擦完全沒效果，使用前一定要沾水；摔到磁磚地上容易整塊碎裂。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">追求噴霧式香氛體香劑、希望完全止汗不流汗，或手滑容易摔壞東西的人。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">多次漂髮、嚴重燙染受損的乾燥髮質，以及預算考量優先的平價洗髮精愛好者。</p>
-        </div>
-      </article>
+        <!-- 卡片 4：兩款 $59 洗髮按摩梳比較 -->
+        <article data-category="hair" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">洗髮・頭皮養護</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">寶雅兩大 $59 洗髮梳：POYA HOMEY 釋壓梳 vs 樂品雙效梳</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">兩款都是銅板價高讚好物，主打在家洗頭就能享受頭皮 SPA，但造型與使用手感不同。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• POYA HOMEY 奶茶色顏值高、Q 彈不刮頭皮；樂品迴旋設計貼合頭型、乾濕兩用且特價只要 $59。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 網友實測提醒：洗頭時若搭配大創硬質護髮夾，使用按摩梳容易卡住或誤刮到耳朵超痛。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">長髮容易打結卻習慣從頭頂直接往下硬梳，或頭皮有破皮傷口、毛囊發炎的人。</p>
+          </div>
+        </article>
 
-      <!-- 卡片 3：法國 Alepia 天然體香礦石 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・身體止汗</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">法國 Alepia 天然體香礦石（明礬石）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">突破 3.1 萬讚的長青止汗神物，被脆友戲稱「用了兩三年不見變短、一石傳三代」。</p>
+        <!-- 卡片 5：美膚娜娜 Aim Get 抗痘乳膏 -->
+        <article data-category="skincare" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">臉部保養・抗痘</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">美膚娜娜 Aim Get 抗痘乳膏（$129）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">美容師在留言區點名推薦的急救痘痘膏，主打含 2% 水楊酸與硫化物成分。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 針對剛冒出的紅腫痘、無頭悶痘局部點塗舒緩有感，百元出頭 CP 值高。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 含硫化物成分有特定氣味，且大面積塗抹容易造成周圍皮膚乾燥脫屑。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">全臉大面積爆痘、嚴重囊腫型痤瘡患者（建議直接就醫皮膚科，勿單靠開架乳膏）。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 成分單純無香精、不會把淺色衣服腋下染黃，除汗味效果穩定且極度耐用。</p>
-        </div>
+        <!-- 卡片 6：寶雅高回購基礎組合 -->
+        <article data-category="skincare" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">臉部保養・抗痘</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">1.3 萬讚購物籃清單：CeraVe 潔膚/PM乳 ＋ 寶拉水楊酸 ＋ INNEX 洗髮精</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">脆友曬出的「買了不會後悔」四人組，其中最右邊 INNEX 控油洗髮精被留言封為「森歐平替」。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• CeraVe 溫和清潔＋修復屏障穩定不踩雷；寶拉 2% 水楊酸掃粉刺經典；INNEX 控油蓬鬆感表現亮眼。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 寶拉水楊酸質地偏油感且需循序建立耐受；INNEX 控油力強，髮尾需另外搭配護髮。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">極度乾性肌膚與乾性頭皮（全套照買可能覺得清潔與控油力過強、保濕度不足）。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 乾擦完全沒效果，使用前一定要沾水；摔到磁磚地上容易整塊碎裂。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">追求噴霧式香氛體香劑、希望完全止汗不流汗，或手滑容易摔壞東西的人。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 4：兩款 $59 洗髮按摩梳比較 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・頭皮按摩</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">寶雅兩大 $59 洗髮梳：POYA HOMEY 釋壓梳 vs 樂品雙效梳</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">兩款都是銅板價高讚好物，主打在家洗頭就能享受頭皮 SPA，但造型與使用手感不同。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• POYA HOMEY 奶茶色顏值高、Q 彈不刮頭皮；樂品迴旋設計貼合頭型、乾濕兩用且特價只要 $59。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 網友實測提醒：洗頭時若搭配大創硬質護髮夾，使用按摩梳容易卡住或誤刮到耳朵超痛。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">長髮容易打結卻習慣從頭頂直接往下硬梳，或頭皮有破皮傷口、毛囊發炎的人。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 5：美膚娜娜 Aim Get 抗痘乳膏 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・局部抗痘</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">美膚娜娜 Aim Get 抗痘乳膏（$129）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">美容師在留言區點名推薦的急救痘痘膏，主打含 2% 水楊酸與硫化物成分。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 針對剛冒出的紅腫痘、無頭悶痘局部點塗舒緩有感，百元出頭 CP 值高。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 含硫化物成分有特定氣味，且大面積塗抹容易造成周圍皮膚乾燥脫屑。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">全臉大面積爆痘、嚴重囊腫型痤瘡患者（建議直接就醫皮膚科，勿單靠開架乳膏）。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 6：寶雅高回購基礎組合（含 INNEX 森歐平替） -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・回購清單</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">1.3 萬讚購物籃清單：CeraVe 潔膚/PM乳 ＋ 寶拉水楊酸 ＋ INNEX 洗髮精</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">脆友曬出的「買了不會後悔」四人組，其中最右邊 INNEX 控油洗髮精被留言封為「森歐平替」。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• CeraVe 溫和清潔＋修復屏障穩定不踩雷；寶拉 2% 水楊酸掃粉刺經典；INNEX 控油蓬鬆感表現亮眼。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 寶拉水楊酸質地偏油感且需循序建立耐受；INNEX 控油力強，髮尾需另外搭配護髮。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">極度乾性肌膚與乾性頭皮（全套照買可能覺得清潔與控油力過強、保濕度不足）。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 7：氧顏森活 乳木果保濕面膜 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・保濕面膜</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">氧顏森活 乳木果保濕面膜</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">台灣開架面膜長銷款，脆友點名寒流與冬天乾燥時敷起來滋潤度很有感。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 精華液滋潤度足、布膜服貼，適合換季脫皮或冷氣房救急補水。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 乳木果成分偏潤澤，敷完若沒有稍微按摩吸收或輕拍，部分人會覺得臉上有微黏感。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">大油肌、容易長悶痘的膚質，或追求敷完完全清爽無負擔感的人。</p>
-        </div>
+        <!-- 卡片 7：氧顏森活 乳木果保濕面膜 -->
+        <article data-category="skincare" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">臉部保養・抗痘</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">氧顏森活 乳木果保濕面膜</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">台灣開架面膜長銷款，脆友點名寒流與冬天乾燥時敷起來滋潤度很有感。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 精華液滋潤度足、布膜服貼，適合換季脫皮或冷氣房救急補水。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 乳木果成分偏潤澤，敷完若沒有稍微按摩吸收或輕拍，部分人會覺得臉上有微黏感。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">大油肌、容易長悶痘的膚質，或追求敷完完全清爽無負擔感的人。</p>
+          </div>
         </article>
 
         <!-- 卡片 8：isLeaf 乾洗髮蜜粉 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・頭髮造型</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">isLeaf 控油蓬鬆乾洗髮蜜粉（隨身迷你罐）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">破 5 千讚的隨身救星，針對午後瀏海油膩、頭頂扁塌，輕拍就能恢復空氣蓬鬆感。</p>
+        <article data-category="hair" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">洗髮・頭皮養護</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">isLeaf 控油蓬鬆乾洗髮蜜粉（隨身迷你罐）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">破 5 千讚的隨身救星，針對午後瀏海油膩、頭頂扁塌，輕拍就能恢復空氣蓬鬆感。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 體積迷你放小廢包完全不佔空間，比噴霧式乾洗髮更容易帶出門隨時補拍。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 粉末為白色，若下手太重或沒有用指腹撥鬆拍勻，深色髮根容易看起來白白一片。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">習慣用噴霧一噴就走、沒耐心慢慢拍開粉末，或頭皮極度乾燥容易起屑的人。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 體積迷你放小廢包完全不佔空間，比噴霧式乾洗髮更容易帶出門隨時補拍。</p>
-        </div>
+        <!-- 卡片 9：COCOCHi AG 極緻奢養卸妝膏 -->
+        <article data-category="skincare" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">臉部保養・抗痘</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">日本 COCOCHi AG 極緻奢養卸妝膏（90g / 迷你版 20g）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">易長痘體質網友點名推薦的卸妝膏，寶雅常駐買一送一活動，也有 $199 迷你罐可試水溫。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 冰淇淋質地遇膚溫化開速度快、卸妝力足且洗完不緊繃，許多痘肌網友回饋換這罐後穩定很多。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 原價 $850 偏高（建議等買一送一入手）；膏狀卸妝必須「乾手乾臉按摩＋加水完全乳化」，步驟偷懶容易殘留。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">接睫毛族群（油膏類容易影響嫁接膠水持久度），以及洗澡時習慣「濕手直接卸妝」的懶人。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 粉末為白色，若下手太重或沒有用指腹撥鬆拍勻，深色髮根容易看起來白白一片。</p>
-        </div>
+        <!-- 卡片 10：護妍天使 水楊酸高效微晶貼 -->
+        <article data-category="skincare" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">臉部保養・抗痘</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">護妍天使 水楊酸高效微晶貼（9入／$349）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">專攻「擠不出膿頭的閉鎖性悶痘」，貼上去只有輕微如蚊子叮的觸感，敏感偏乾肌也敢用。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 能把水楊酸精準送進深層悶痘，避免手賤硬擠導致皮下出血或留深色痘疤。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 一盒 9 貼售價 $349 單價不低，拿來貼一般已經破皮流膿的痘痘太浪費。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">已經冒出白頭、只需要普通人工皮吸組織液的痘痘（買一般款痘痘貼即可，不必花到微晶貼預算）。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">習慣用噴霧一噴就走、沒耐心慢慢拍開粉末，或頭皮極度乾燥容易起屑的人。</p>
-        </div>
-      </article>
+        <!-- 卡片 11：齒研堂 Lab52 深層美白牙膏 -->
+        <article data-category="body" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">身體・口腔護理</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">齒研堂 Lab52 PLUS+ WHITE 深層美白牙膏（MIT）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">破 1.7 千讚的台灣製亮白牙膏，脆友表示架上經常缺貨、看到都會直接先囤。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• MIT 品質穩定，針對日常咖啡、茶垢造成的齒色暗沉提亮有感。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 配方含過氧化物亮白成分，牙齒琺瑯質較薄或容易敏感的人連續使用可能感到微酸軟。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">重度敏感性牙齒患者、牙齦正在發炎出血，或期待刷幾次就變成冷光美白色階的人。</p>
+          </div>
+        </article>
 
-      <!-- 卡片 9：COCOCHi AG 極緻奢養卸妝膏 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・臉部卸妝</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">日本 COCOCHi AG 極緻奢養卸妝膏（90g / 迷你版 20g）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">易長痘體質網友點名推薦的卸妝膏，宝雅常駐買一送一活動，也有 $199 迷你罐可試水溫。</p>
+        <!-- 卡片 12：emplir 安珀麗 強韌護髮黑精華 -->
+        <article data-category="hair" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">洗髮・頭皮養護</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">日本 emplir 安珀麗 強韌護髮黑精華（黑瓶）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">被脆友稱為「黑色黑科技」的修護黑精華，主打吹髮前後塗抹讓毛躁髮瞬間變順。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 針對染燙受損與吹風機熱傷害的撫平毛躁效果明顯，質地好吸收不沾手。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 售價約 $460～$650 屬於寶雅高單價髮品，用量沒控制好抹太靠近頭頂容易讓髮根變塌。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">極細軟髮質追求頭頂極致蓬鬆感者（若要使用務必只抹在耳朵以下的髮尾）。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 冰淇淋質地遇膚溫化開速度快、卸妝力足且洗完不緊繃，許多痘肌網友回饋換這罐後穩定很多。</p>
-        </div>
+        <!-- 卡片 13：Relove 8kDa 日本玻尿酸保濕面膜 -->
+        <article data-category="skincare" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">臉部保養・抗痘</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">Relove 8kDa 日本玻尿酸保濕面膜</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">破 1.4 千讚的回購面膜，主打日本小分子玻尿酸補水與改善熬夜暗沉。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 敷完臉部保水度與透亮感提升明顯，妝前急救敷一片底妝會服貼很多。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 單盒價格在寶雅開架面膜中偏中高價位，建議趁檔期折扣或加購價時入手。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">習慣天天敷平價面膜、單片預算控制在 20～30 元以內的小資族。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 原價 $850 偏高（建議等買一送一入手）；膏狀卸妝必須「乾手乾臉按摩＋加水完全乳化」，步驟偷懶容易殘留。</p>
-        </div>
+        <!-- 卡片 14：punipuni 化妝道具系列 -->
+        <article data-category="makeup" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">開架彩妝・工具</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">punipuni 化妝道具系列（氣墊粉撲／細節刷具）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">平價美妝工具黑馬，從厚實氣墊粉撲到遮瑕／眼影細節刷具都有不少脆友推薦。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 粉撲回彈力與釋粉度表現不錯，刷具價格親民、新手買來練手也不心疼。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 氣墊粉撲吃粉後若沒有每週清洗或定期汰換，很容易成為悶痘元凶。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">懶得洗粉撲又不習慣定期更換美妝消耗品的人（這類人改用拋棄式海綿更安全）。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">接睫毛族群（油膏類容易影響嫁接膠水持久度），以及洗澡時習慣「濕手直接卸妝」的懶人。</p>
-        </div>
-      </article>
+        <!-- 卡片 15：CeraVe 水楊酸潔膚露 -->
+        <article data-category="body" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">身體・口腔護理</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">CeraVe 適樂膚水楊酸煥膚淨嫩潔膚露（藍瓶）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">寶雅常駐回購王，許多脆友專門買來洗背部痘痘、手臂毛囊角化與下巴粗糙顆粒。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 無香精添加，洗澡時順便停留 1～2 分鐘沖掉，對改善背痘與皮膚顆粒感很方便。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 含水楊酸溫和代謝角質，若當作洗面乳天天早晚洗臉，偏乾肌容易覺得雙頰緊繃。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">沙漠大乾肌拿來天天洗臉，以及身上正在濕疹發作或有抓傷破皮的人。</p>
+          </div>
+        </article>
 
-      <!-- 卡片 10：護妍天使 水楊酸高效微晶貼 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・悶痘急救</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">護妍天使 水楊酸高效微晶貼（9入／$349）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">專攻「擠不出膿頭的閉鎖性悶痘」，貼上去只有輕微如蚊子叮的觸感，敏感偏乾肌也敢用。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 能把水楊酸精準送進深層悶痘，避免手賤硬擠導致皮下出血或留深色痘疤。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 一盒 9 貼售價 $349 單價不低，拿來貼一般已經破皮流膿的痘痘太浪費。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">已經冒出白頭、只需要普通人工皮吸組織液的痘痘（買一般款痘痘貼即可，不必花到微晶貼預算）。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 11：齒研堂 Lab52 深層美白牙膏 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・口腔清潔</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">齒研堂 Lab52 PLUS+ WHITE 深層美白牙膏（MIT）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">破 1.7 千讚的台灣製亮白牙膏，脆友表示架上經常缺貨、看到都會直接先囤。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• MIT 品質穩定，針對日常咖啡、茶垢造成的齒色暗沉提亮有感。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 配方含過氧化物亮白成分，牙齒琺瑯質較薄或容易敏感的人連續使用可能感到微酸軟。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">重度敏感性牙齒患者、牙齦正在發炎出血，或期待刷幾次就變成冷光美白色階的人。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 12：emplir 安珀麗 強韌護髮黑精華 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・免沖洗護髮</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">日本 emplir 安珀麗 強韌護髮黑精華（黑瓶）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">被脆友稱為「黑色黑科技」的修護黑精華，主打吹髮前後塗抹讓毛躁髮瞬間變順。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 針對染燙受損與吹風機熱傷害的撫平毛躁效果明顯，質地好吸收不沾手。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 售價約 $460～$650 屬於寶雅高單價髮品，用量沒控制好抹太靠近頭頂容易讓髮根變塌。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">極細軟髮質追求頭頂極致蓬鬆感者（若要使用務必只抹在耳朵以下的髮尾）。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 13：Relove 8kDa 日本玻尿酸保濕面膜 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・保濕提亮</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">Relove 8kDa 日本玻尿酸保濕面膜</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">破 1.4 千讚的回購面膜，主打日本小分子玻尿酸補水與改善熬夜暗沉。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 敷完臉部保水度與透亮感提升明顯，妝前急救敷一片底妝會服貼很多。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 單盒價格在寶雅開架面膜中偏中高價位，建議趁檔期折扣或加購價時入手。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">習慣天天敷平價面膜、單片預算控制在 20～30 元以內的小資族。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 14：punipuni 化妝道具系列 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・美妝工具</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">punipuni 化妝道具系列（氣墊粉撲／細節刷具）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">平價美妝工具黑馬，從厚實氣墊粉撲到遮瑕／眼影細節刷具都有不少脆友推薦。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 粉撲回彈力與釋粉度表現不錯，刷具價格親民、新手買來練手也不心疼。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 氣墊粉撲吃粉後若沒有每週清洗或定期汰換，很容易成為悶痘元凶。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">懶得洗粉撲又不習慣定期更換美妝消耗品的人（這類人改用拋棄式海綿更安全）。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 15：CeraVe 適樂膚水楊酸潔膚露 & 抗老系列 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・身體臉部煥膚</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">CeraVe 適樂膚水楊酸煥膚淨嫩潔膚露（藍瓶）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">寶雅常駐回購王，許多脆友專門買來洗背部痘痘、手臂毛囊角化與下巴粗糙顆粒。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 無香精添加，洗澡時順便停留 1～2 分鐘沖掉，對改善背痘與皮膚顆粒感很方便。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 含水楊酸溫和代謝角質，若當作洗面乳天天早晚洗臉，偏乾肌容易覺得雙頰緊繃。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">沙漠大乾肌拿來天天洗臉，以及身上正在濕疹發作或有抓傷破皮的人。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 16：台灣製恐龍造型洗澡海綿 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・沐浴小物</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">台灣製恐龍造型洗澡海綿</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">寶雅隱藏版療癒小物，脆友實話「不便宜但很可愛、男友超愛」。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 台灣製造、造型吸睛且自帶掛繩好收納，起泡綿密，送另一半或自用心情都很好。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 單價高於一般浴球，且立體海綿厚度較厚，洗完若沒捏乾、浴室又無對外窗容易發霉。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">租屋處浴室潮濕無抽風、且習慣隨手把海綿丟在洗手台積水處的人。</p>
-        </div>
-      </article>
+        <!-- 卡片 16：台灣製恐龍造型洗澡海綿 -->
+        <article data-category="body" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">身體・口腔護理</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">台灣製恐龍造型洗澡海綿</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">寶雅隱藏版療癒小物，脆友實話「不便宜但很可愛、男友超愛」。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 台灣製造、造型吸睛且自帶掛繩好收納，起泡綿密，送另一半或自用心情都很好。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 單價高於一般浴球，且立體海綿厚度較厚，洗完若沒捏乾、浴室又無對外窗容易發霉。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">租屋處浴室潮濕無抽風、且習慣隨手把海綿丟在洗手台積水處的人。</p>
+          </div>
+        </article>
 
         <!-- 卡片 17：PALLADIO 橘色/黃色校色遮瑕 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・開架彩妝</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">PALLADIO 校色遮瑕液（橘色／黃色）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">破千讚的平價校色黑馬，不到 200 元卻被多位重度黑眼圈網友封為「死亡黑眼圈救星」。</p>
+        <article data-category="makeup" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">開架彩妝・工具</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">PALLADIO 校色遮瑕液（橘色／黃色）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">破千讚的平價校色黑馬，不到 200 元卻被多位重度黑眼圈網友封為「死亡黑眼圈救星」。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 橘色修飾青黑色黑眼圈、黃色提亮淚溝，延展度好且不跟後續粉底液打架，寶雅買比部分網購還便宜。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 校色膏體顯色度高，一次塗太多會讓眼下看起來整片橘橘黃黃。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">習慣單擦遮瑕就出門、不想再疊加膚色粉底液或定妝步驟的極簡底妝派。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 橘色修飾青黑色黑眼圈、黃色提亮淚溝，延展度好且不跟後續粉底液打架，寶雅買比部分網購還便宜。</p>
-        </div>
+        <!-- 卡片 18：TIME PHORIA 氣墊 & 102 仿真假睫毛 -->
+        <article data-category="makeup" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">開架彩妝・工具</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">TIME PHORIA 氣墊粉餅 ＆ 102 原生自然仿真假睫毛</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">破 8.7 千讚高討論組合，左邊氣墊主打超強持妝力，右邊 102 假睫毛被手殘黨一致推爆。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 102 假睫毛梗軟自然不假面，留言區多位新手表示「只有這款貼得起來」，內行人更推選棕色款最自然。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 屬傳統需塗膠款式，仍需自備睫毛膠水與彎頭鑷子配合操作。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">只用免膠自黏假睫毛、完全不想碰睫毛膠水的人。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 校色膏體顯色度高，一次塗太多會讓眼下看起來整片橘橘黃黃。</p>
-        </div>
+        <!-- 卡片 19：達特醫 A醇精華 -->
+        <article data-category="skincare" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">臉部保養・抗痘</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">達特醫 Dr.Hsieh A醇精華（寶雅常駐特價款）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">資深保養控每次進寶雅必掃幾罐的平價 A 醇，但原 PO 也坦言「不敢亂用，怕脫皮過敏」。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 濃度選擇多、寶雅常有組合優惠價，對改善毛孔粗大與細紋質感口碑穩定。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 留言區明確提醒刺激性風險：沒抓好頻率或保濕沒跟上，容易整臉泛紅、大脫皮甚至爆痘。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">備孕與懷孕族群、酒糟敏感肌，以及不想花時間研究「做一休二」建立耐受的新手。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">習慣單擦遮瑕就出門、不想再疊加膚色粉底液或定妝步驟的極簡底妝派。</p>
-        </div>
-      </article>
+        <!-- 卡片 20：雪芙蘭 經典乳液 400g -->
+        <article data-category="body" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">身體・口腔護理</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">雪芙蘭 經典身體乳液（400g 大容量）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">台灣老牌平價神物，脆友分享「超乾肌腳踝乾到出現白色三條線，擦完變嬰兒屁股肌」。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 價格親民、大容量拿來厚敷手肘、膝蓋與腳後跟完全不心疼，無香味款對氣味敏感者很友善。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 油脂與滋潤度較高，塗抹後需要一點時間吸收，剛擦完立刻穿緊身褲會覺得微黏。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">前胸後背容易長痘的油性肌膚，以及台灣濕熱夏季白天使用。</p>
+          </div>
+        </article>
 
-      <!-- 卡片 18：TIME PHORIA 氣墊 & 102 仿真假睫毛 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・底妝與眼妝</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">TIME PHORIA 氣墊粉餅 ＆ 102 原生自然仿真假睫毛</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">破 8.7 千讚高討論組合，左邊氣墊主打超強持妝力，右邊 102 假睫毛被手殘黨一致推爆。</p>
+        <!-- 卡片 21：凡士林 Gluta-Hya 綠瓶身體乳 -->
+        <article data-category="body" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">身體・口腔護理</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">凡士林 Vaseline Gluta-Hya 綠瓶身體乳</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">針對身體粗糙顆粒感的話題綠瓶，清爽水凝質地獲得多位網友跟風回購。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 一抹化水好吸收、不黏被子，主打溫和代謝身體老廢角質與改善暗沉粗糙。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 含果酸等煥膚成分，皮膚若有抓傷或乾燥裂口擦到會有明顯刺痛感。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">剛刮完體毛、正在乾癢抓破皮，或皮膚屏障極度脆弱的乾敏肌。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 102 假睫毛梗軟自然不假面，留言區多位新手表示「只有這款貼得起來」，內行人更推選棕色款最自然。</p>
-        </div>
+        <!-- 卡片 22：艾瑪絲 5α捷利爾頭皮淨化液 -->
+        <article data-category="hair" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">洗髮・頭皮養護</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">艾瑪絲 AROMASE 5α捷利爾頭皮淨化液</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">留言區討論頭皮出油、頭氣味與掉髮困擾時高頻率被點名的台灣專業頭皮品牌。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 尖嘴瓶身可直接淋在頭皮髮縫，軟化角質與控油蓬鬆感明顯，草本涼感洗完頭皮很透氣。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 液態質地流動性高，新手沒控制好容易流進眼睛；清潔力較強，建議一週用 1～2 次深層清潔即可。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">乾性頭皮容易乾癢起白屑者，以及害怕薄荷草本涼感的人。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 屬傳統需塗膠款式，仍需自備睫毛膠水與彎頭鑷子配合操作。</p>
-        </div>
+        <!-- 卡片 23：髮本對策 控油蓬鬆洗髮精 -->
+        <article data-category="hair" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">洗髮・頭皮養護</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">髮本對策 控油蓬鬆洗髮精</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">大油頭網友實名推薦「洗完超級蓬鬆，撐過台灣潮濕悶熱天氣」的寶雅開架洗髮精。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 起泡力佳、去油力有感，吹乾後髮根支撐度好，不易下午就貼頭皮。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 強效控油配方洗完髮絲偏乾澀，長髮族群髮尾一定要另外上護髮素。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">中性偏乾頭皮、自然捲嚴重毛躁髮，以及懶得用潤髮乳的長髮人。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">只用免膠自黏假睫毛、完全不想碰睫毛膠水的人。</p>
-        </div>
-      </article>
+        <!-- 卡片 24：ilso 粉刺導出液 & 人體工學去黑頭鏟 -->
+        <article data-category="skincare" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">臉部保養・抗痘</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">韓國 ilso 溫和舒緩粉刺導出液 ＆ 去黑頭鏟</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">韓國橄欖洋熱銷到台灣的鼻頭粉刺組合，網友點名「濕敷搭配黑頭鏟」清粉刺很有成就感。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 透過濕敷軟化浮出黑頭白頭，再用圓弧刮鏟輕推，比傳統撕拉式妙鼻貼溫和許多。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 單價在開架清潔品中偏高（特價組約 $599～$899），且刮鏟力道沒控制好容易把鼻翼刮紅脫皮。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">鼻翼兩側容易泛紅脫皮、微血管明顯的酒糟肌，以及下手不知輕重的人。</p>
+          </div>
+        </article>
 
-      <!-- 卡片 19：達特醫 A醇精華 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・進階抗老煥膚</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">達特醫 Dr.Hsieh A醇精華（寶雅常駐特價款）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">資深保養控每次進寶雅必掃幾罐的平價 A 醇，但原 PO 也坦言「不敢亂用，怕脫皮過敏」。</p>
+        <!-- 卡片 25：Burt's Bees 蜜蜂爺爺薄荷護唇膏 -->
+        <article data-category="body" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">身體・口腔護理</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">Burt's Bees 蜜蜂爺爺薄荷修護護唇膏</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">長青口碑款，脆友實測「嘴巴乾到脫皮裂開必擦，過沒幾天乾皮會自己軟化掀起來」。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 蜂蠟修護力紮實、薄荷涼感醒腦舒服，硬管膏體不易在口袋裡融化變軟。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 膏體偏硬且帶有天然蜂蠟味，剛擦上去時不如凡士林或油類護唇膏滑順。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">對薄荷或蜂蠟成分過敏、正在嚴重唇炎發作，或喜歡水光油亮唇妝感的人。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 濃度選擇多、寶雅常有組合優惠價，對改善毛孔粗大與細紋質感口碑穩定。</p>
-        </div>
+        <!-- 卡片 26：寶雅衣服急救區三寶 -->
+        <article data-category="living" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">清潔・衣物零食</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">寶雅衣服急救區三寶（防走光膠帶／除毛球機／細網洗衣袋）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">16 年服裝從業者內行推薦，直言「衣服很少是壞掉，多半只是沒人救它」。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 雙面衣物膠帶固定深 V 與襯衫領口超安心；除毛球機剃完毛衣像新買；細網洗衣袋防止針織蕾絲洗變形。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 除毛球機若在凹凸不平的針織接縫處重壓，容易不小心把毛衣剃破小洞。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">真絲或極輕薄雪紡材質（雙面膠帶撕除時可能拉傷精緻布料纖維）。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 留言區明確提醒刺激性風險：沒抓好頻率或保濕沒跟上，容易整臉泛紅、大脫皮甚至爆痘。</p>
-        </div>
+        <!-- 卡片 27：義大利大公雞管家 & 神奇檸檬萬用清潔 -->
+        <article data-category="living" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">清潔・衣物零食</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">義大利大公雞管家 ＆ 神奇檸檬萬用清潔噴霧</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">寶雅清潔區兩大話題王：大公雞主打重油污通殺，神奇檸檬則主打食品級天然成分。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 大公雞去廚房抽油煙機與衣物頑垢極強；神奇檸檬氣味清香不刺鼻，適合日常桌面與流理台擦拭。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 大公雞清潔力強且香味較濃，徒手噴灑容易咬手乾澀，建議戴家事手套並保持通風。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">家中為天然大理石、水磨石或未上漆實木檯面（酸鹼清潔劑直接噴灑可能造成石材霧化褪色）。</p>
+          </div>
+        </article>
 
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">備孕與懷孕族群、酒糟敏感肌，以及不想花時間研究「做一休二」建立耐受的新手。</p>
-        </div>
-      </article>
+        <!-- 卡片 28：HUP SENG 乒乓較較餅 -->
+        <article data-category="living" class="pick-card bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">清潔・衣物零食</span>
+            <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
+          </div>
+          <h3 class="text-lg font-bold">馬來西亞 HUP SENG 乒乓較較餅（梅子／檸檬海苔口味）</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">原 PO 與資深吃貨共同認證的隱藏版零食，脆友實測寶雅特價 $51.5～$59 比部分超市還便宜。</p>
+          <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-sage">推爆原因與優點</p>
+            <p class="text-stone-700 leading-relaxed">• 梅子與檸檬風味酸甜解膩、餅乾酥脆涮嘴，特價 59 元上下入手 CP 值極高。</p>
+          </div>
+          <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-stone-800">常見限制與留言反饋</p>
+            <p class="text-stone-700 leading-relaxed">• 脆友分享價格區間落差大（約 $51.5～$79 以上），沒特價時單買偏貴，且餅乾油脂與熱量不低。</p>
+          </div>
+          <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
+            <p class="font-bold text-blush">滅火區（不適合誰）</p>
+            <p class="text-stone-700 leading-relaxed">正在嚴格戒糖控卡減脂期，以及看到架上標價超過 79 元還沒打折的時候。</p>
+          </div>
+        </article>
 
-      <!-- 卡片 20：雪芙蘭滋養霜 / 經典乳液 400g -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・身體修護</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">雪芙蘭 經典身體乳液（400g 大容量）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">台灣老牌平價神物，脆友分享「超乾肌腳踝乾到出現白色三條線，擦完變嬰兒屁股肌」。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 價格親民、大容量拿來厚敷手肘、膝蓋與腳後跟完全不心疼，無香味款對氣味敏感者很友善。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 油脂與滋潤度較高，塗抹後需要一點時間吸收，剛擦完立刻穿緊身褲會覺得微黏。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">前胸後背容易長痘的油性肌膚，以及台灣濕熱夏季白天使用。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 21：凡士林 Gluta-Hya 綠瓶身體乳 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・身體煥膚</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">凡士林 Vaseline Gluta-Hya 綠瓶身體乳</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">針對身體粗糙顆粒感的話題綠瓶，清爽水凝質地獲得多位網友跟風回購。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 一抹化水好吸收、不黏被子，主打溫和代謝身體老廢角質與改善暗沉粗糙。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 含果酸等煥膚成分，皮膚若有抓傷或乾燥裂口擦到會有明顯刺痛感。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">剛刮完體毛、正在乾癢抓破皮，或皮膚屏障極度脆弱的乾敏肌。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 22：艾瑪絲 5α捷利爾頭皮淨化液 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・頭皮養護</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">艾瑪絲 AROMASE 5α捷利爾頭皮淨化液</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">留言區討論頭皮出油、頭氣味與掉髮困擾時高頻率被點名的台灣專業頭皮品牌。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 尖嘴瓶身可直接淋在頭皮髮縫，軟化角質與控油蓬鬆感明顯，草本涼感洗完頭皮很透氣。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 液態質地流動性高，新手沒控制好容易流進眼睛；清潔力較強，建議一週用 1～2 次深層清潔即可。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">乾性頭皮容易乾癢起白屑者，以及害怕薄荷草本涼感的人。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 23：髮本對策 控油蓬鬆洗髮精 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・油頭洗髮</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">髮本對策 控油蓬鬆洗髮精</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">大油頭網友實名推薦「洗完超級蓬鬆，撐過台灣潮濕悶熱天氣」的寶雅開架洗髮精。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 起泡力佳、去油力有感，吹乾後髮根支撐度好，不易下午就貼頭皮。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 強效控油配方洗完髮絲偏乾澀，長髮族群髮尾一定要另外上護髮素。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">中性偏乾頭皮、自然捲嚴重毛躁髮，以及懶得用潤髮乳的長髮人。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 24：ilso 粉刺導出液 & 人體工學去黑頭鏟 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・粉刺清潔</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">韓國 ilso 溫和舒緩粉刺導出液 ＆ 去黑頭鏟</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">韓國橄欖洋熱銷到台灣的鼻頭粉刺組合，網友點名「濕敷搭配黑頭鏟」清粉刺很有成就感。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 透過濕敷軟化浮出黑頭白頭，再用圓弧刮鏟輕推，比傳統撕拉式妙鼻貼溫和許多。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 單價在開架清潔品中偏高（特價組約 $599～$899），且刮鏟力道沒控制好容易把鼻翼刮紅脫皮。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">鼻翼兩側容易泛紅脫皮、微血管明顯的酒糟肌，以及下手不知輕重的人。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 25：Burt's Bees 蜜蜂爺爺薄荷護唇膏 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・唇部修護</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">Burt's Bees 蜜蜂爺爺薄荷修護護唇膏</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">長青口碑款，脆友實測「嘴巴乾到脫皮裂開必擦，過沒幾天乾皮會自己軟化掀起來」。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 蜂蠟修護力紮實、薄荷涼感醒腦舒服，硬管膏體不易在口袋裡融化變軟。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 膏體偏硬且帶有天然蜂蠟味，剛擦上去時不如凡士林或油類護唇膏滑順。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">對薄荷或蜂蠟成分過敏、正在嚴重唇炎發作，或喜歡水光油亮唇妝感的人。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 26：寶雅衣服急救區三寶 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・衣物救星</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">寶雅衣服急救區三寶（防走光膠帶／除毛球機／細網洗衣袋）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">16 年服裝從業者內行推薦，直言「衣服很少是壞掉，多半只是沒人救它」。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 雙面衣物膠帶固定深 V 與襯衫領口超安心；除毛球機剃完毛衣像新買；細網洗衣袋防止針織蕾絲洗變形。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 除毛球機若在凹凸不平的針織接縫處重壓，容易不小心把毛衣剃破小洞。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">真絲或極輕薄雪紡材質（雙面膠帶撕除時可能拉傷精緻布料纖維）。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 27：義大利大公雞管家 & 神奇檸檬萬用清潔 -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・居家清潔</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">義大利大公雞管家 ＆ 神奇檸檬萬用清潔噴霧</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">寶雅清潔區兩大話題王：大公雞主打重油污通殺，神奇檸檬則主打食品級天然成分。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 大公雞去廚房抽油煙機與衣物頑垢極強；神奇檸檬氣味清香不刺鼻，適合日常桌面與流理台擦拭。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 大公雞清潔力強且香味較濃，徒手噴灑容易咬手乾澀，建議戴家事手套並保持通風。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">家中為天然大理石、水磨石或未上漆實木檯面（酸鹼清潔劑直接噴灑可能造成石材霧化褪色）。</p>
-        </div>
-      </article>
-
-      <!-- 卡片 28：HUP SENG 乒乓較較餅（梅子/檸檬海苔） -->
-      <article class="bg-white border border-stone-200/90 rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full bg-caramel/10 text-caramel font-medium">寶雅好物・隱藏版零食</span>
-          <span class="text-stone-500">尚未親自實測・僅彙整討論</span>
-        </div>
-        <h3 class="text-lg font-bold">馬來西亞 HUP SENG 乒乓較較餅（梅子／檸檬海苔口味）</h3>
-        <p class="text-sm text-stone-600 leading-relaxed">原 PO 與資深吃貨共同認證的隱藏版零食，脆友實測寶雅特價 $51.5～$59 比部分超市還便宜。</p>
-
-        <div class="rounded-xl bg-sage/8 border border-sage/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-sage">推爆原因與優點</p>
-          <p class="text-stone-700 leading-relaxed">• 梅子與檸檬風味酸甜解膩、餅乾酥脆涮嘴，特價 59 元上下入手 CP 值極高。</p>
-        </div>
-
-        <div class="rounded-xl bg-stone-100/90 border border-stone-200 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-stone-800">常見限制與留言反饋</p>
-          <p class="text-stone-700 leading-relaxed">• 脆友分享價格區間落差大（約 $51.5～$79 以上），沒特價時單買偏貴，且餅乾油脂與熱量不低。</p>
-        </div>
-
-        <div class="rounded-xl bg-blush/8 border border-blush/20 p-3.5 text-xs space-y-1">
-          <p class="font-bold text-blush">滅火區（不適合誰）</p>
-          <p class="text-stone-700 leading-relaxed">正在嚴格戒糖控卡減脂期，以及看到架上標價超過 79 元還沒打折的時候。</p>
-        </div>
-      </article>
-      </article>
       </div>
     </section>
 
@@ -771,5 +719,40 @@
       <p>© 2026 脆選避雷針</p>
     </div>
   </footer>
+
+  <!-- 標籤篩選互動腳本 -->
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.pick-card');
+    const countLabel = document.getElementById('item-count');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-filter');
+
+        // 更新按鈕選中樣式
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-ink', 'text-paper');
+          b.classList.add('bg-white', 'border', 'border-stone-200', 'text-stone-700');
+        });
+        btn.classList.remove('bg-white', 'border', 'border-stone-200', 'text-stone-700');
+        btn.classList.add('bg-ink', 'text-paper');
+
+        // 篩選卡片並計算顯示數量
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          if (target === 'all' || cat === target) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        countLabel.textContent = `顯示 ${visibleCount} 筆`;
+      });
+    });
+  </script>
 </body>
 </html>
